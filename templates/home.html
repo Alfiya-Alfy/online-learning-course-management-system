@@ -1,0 +1,85 @@
+
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <h2 class="mb-4">Welcome to Online Learning & Course Management System</h2>
+  <p class="lead">Browse courses, take quizzes, submit assignments, and track your progress — all in one place.</p>
+
+  <div class="row">
+
+    <!-- Courses -->
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">📘 Courses</h5>
+          <p class="card-text">Explore all available courses and enroll to start learning.</p>
+            <a href="{% url 'courses:course_list' %}" class="btn btn-primary">View Courses</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Assignments -->
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">📝 Assignments</h5>
+          <p class="card-text">Check pending assignments and submit your work online.</p>
+          <a href="{% url 'assignments:assignment_list' %}" class="btn btn-primary">View Assignments</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quizzes -->
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">🧩 Quizzes</h5>
+          <p class="card-text">Test your knowledge with quizzes and improve your skills.</p>
+          <a href="{% url 'quizzes:quiz_list' %}" class="btn btn-primary">Take Quizzes</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submissions -->
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">📂 Submissions</h5>
+          <p class="card-text">Track your submitted assignments and grades.</p>
+          <a href="{% url 'assignments:assignment_list' %}" class="btn btn-secondary">My Submissions</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enrollments -->
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">🎓 Enrollments</h5>
+          <p class="card-text">See which courses you are enrolled in.</p>
+          <a href="{% url 'courses:course_list' %}" class="btn btn-secondary">My Enrollments</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Users (only visible to staff/admin) -->
+    {% if user.is_staff %}
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">👥 Users</h5>
+          <p class="card-text">Manage students, instructors, and staff.</p>
+          <a href="/admin/auth/user/" class="btn btn-danger">Manage Users</a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}
+
+

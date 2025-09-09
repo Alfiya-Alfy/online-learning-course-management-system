@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Quiz Result</h2>
+<p>Score: {{ attempt.score }} / {{ attempt.quiz.questions.count }}</p>
+<a href="/courses/">Back to Courses</a>
+{% endblock %}

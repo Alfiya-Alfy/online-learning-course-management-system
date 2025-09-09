@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ quiz.title }}</h2>
+<form method="post">
+  {% csrf_token %}
+  {% for q in quiz.questions.all %}
+    <div class="mb-3">
+      <strong>{{ q.text }}</strong><br>
+      {% for choice in q.choices.all %}
+        <label><input type="radio" name="{{ q.id }}" value="{{ choice.id }}"> {{ choice.text }}</label><br>
+      {% endfor %}
+    </div>
+  {% endfor %}
+  <button type="submit" class="btn btn-primary">Submit Quiz</button>
+</form>
+{% endblock %}

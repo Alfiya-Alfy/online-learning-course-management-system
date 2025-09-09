@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}<h2>{{ object.title }}</h2><p>{{ object.description }}</p><p><strong>Instructor:</strong> {{ object.instructor.username }}</p>{% if user.is_authenticated %}<a class="btn btn-outline-primary" href="{% url 'courses:enroll' object.pk %}">Enroll</a>{% else %}<a class="btn btn-outline-secondary" href="/accounts/login/">Login to enroll</a>{% endif %}{% endblock %}
+
+
+{% if user.is_authenticated and user.is_student %}
+  <p><strong>Your Progress:</strong> 
+    {{ progress }}%
+
+  </p>
+{% endif %}

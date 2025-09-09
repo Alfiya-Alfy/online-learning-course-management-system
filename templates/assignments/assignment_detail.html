@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h2>{{ object.title }}</h2><p>{{ object.description }}</p><p><strong>Course:</strong> {{ object.course.title }}</p>{% if user.is_authenticated and user.is_student %}<a class="btn btn-outline-primary" href="{% url 'assignments:submit' object.pk %}">Submit</a>{% endif %}{% endblock %}
